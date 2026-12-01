@@ -1,0 +1,8 @@
+# Build output and local settings
+*.exe
+*.exe.old
+*.exe.new
+*.ini
+settings.json
+*.zip
+*.7z

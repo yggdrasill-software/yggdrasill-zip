@@ -17,23 +17,7 @@ type language struct {
 // Rekkefølgen her er rekkefølgen i språkmenyen.
 var languages = []language{
 	{"en", "English", "gb"},
-	{"da", "Dansk", "dk"},
-	{"de", "Deutsch", "de"},
-	{"es", "Español", "es"},
-	{"fr", "Français", "fr"},
-	{"it", "Italiano", "it"},
-	{"nl", "Nederlands", "nl"},
 	{"nb", "Norsk", "no"},
-	{"pl", "Polski", "pl"},
-	{"pt", "Português (BR)", "br"},
-	{"fi", "Suomi", "fi"},
-	{"sv", "Svenska", "se"},
-	{"tr", "Türkçe", "tr"},
-	{"uk", "Українська", "ua"},
-	{"ru", "Русский", "ru"},
-	{"zh", "中文（简体）", "cn"},
-	{"ja", "日本語", "jp"},
-	{"ko", "한국어", "kr"},
 }
 
 var currentLang atomic.Value // string

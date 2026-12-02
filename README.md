@@ -27,7 +27,7 @@ One file, no installation: `YggdrasillZip.exe`.
 - Open PDFs from an archive directly in the sister program [Yggdrasill PDF](https://github.com/yggdrasill-software/yggdrasill-pdf)
 - A welcome window the first time: language, appearance, make it your default archive program, Start menu and desktop shortcuts
 - **What's new** shows the whole change log, and you can **go back to an earlier version** from the update window if a new one causes problems
-- 18 languages and light/dark mode
+- English and Norwegian, light/dark mode
 
 ## Download
 
@@ -46,10 +46,12 @@ The program is not digitally signed, so Windows SmartScreen may say
 
 ## Languages and appearance
 
-English, Norwegian, Swedish, Danish, Finnish, German, French, Spanish, Portuguese (Brazil),
-Italian, Dutch, Polish, Ukrainian, Chinese (Simplified), Turkish, Russian, Japanese and Korean.
-The program starts in English. Pick your language with the flag button at the top of the window.
-Choose light, dark or "same as Windows". Your choices are remembered.
+The program is available in **English** and **Norwegian**. It starts in English; pick your
+language with the flag button at the top of the window. Choose light, dark or "same as Windows".
+Your choices are remembered.
+
+Would you like another language? Tell us with **✉ Feedback** in the program. We read and consider
+every language request, and add languages when people ask for them.
 
 ## Updates
 
@@ -83,7 +85,6 @@ We prefer to be open about what the program can't do (yet):
 
 - **Windows SmartScreen warning.** The program is not digitally signed, so Windows may say
   "Windows protected your PC" the first time. Click **More info → Run anyway**.
-  We are looking into code signing, which would remove the warning.
 - **RAR can be extracted, but not created.** The RAR format is licence-protected, and only WinRAR may create it. This is the same in 7-Zip and other free programs.
 - **RAR, tar and split archives (.001) can't get a new password.**
 - **Very old RAR files** (RAR 1.x, from before 2000) are not supported.
@@ -91,18 +92,22 @@ We prefer to be open about what the program can't do (yet):
   Yggdrasill Zip, 7-Zip and WinRAR. Send the file without a password if the receiver only has Windows.
 - **Windows 11 right-click menu:** our entries are under "Show more options", because Windows only
   lets large, signed apps into the short menu.
+- **Zip files packed with Deflate64, BZip2 or LZMA can't be extracted yet.** You get a message
+  saying so; 7-Zip can open them.
 
 Found a bug? Use **✉ Feedback** in the program or open an issue here. Small fixes are released as
-patches (for example 1.7.1), and you can update from inside the program.
+patches (for example 1.8.1), and you can update from inside the program.
+Security problems: see [SECURITY.md](SECURITY.md).
 
 ## Plans
 
-Yggdrasill Zip is made by one independent developer, so we keep the plans modest and don't promise
-dates. Things we are considering:
+Yggdrasill Zip is made by one independent developer, mainly for everyday use by the developer,
+friends and family. We keep the plans modest and don't promise dates:
 
-- Fixing bugs reported by users (always first).
-- Creating tar.gz files (handy when sharing with Mac or Linux users).
-- Code signing, so Windows stops warning.
+- Fixing bugs reported by users always comes first.
+- Right now we are using the program ourselves for a while, without new features, and then making
+  the windows simpler.
+- After that, one new thing at a time. First in line: extracting zip files packed with Deflate64.
 
 What actually gets done depends on feedback and on what can be done well while keeping the program
 small, simple and private.
@@ -113,14 +118,26 @@ The source code is in the [`source`](source) folder. It is written in Go and tal
 the Windows API (no GUI libraries). It uses [bodgit/sevenzip](https://github.com/bodgit/sevenzip),
 [nwaples/rardecode](https://github.com/nwaples/rardecode), [ulikunitz/xz](https://github.com/ulikunitz/xz)
 and [klauspost/compress](https://github.com/klauspost/compress).
+`source/third_party/sevenzip` is a copy of bodgit/sevenzip v1.6.5 with one small safety limit
+added (a damaged 7z header can no longer make the program run out of memory).
 
-To build it yourself, install [Go](https://go.dev/dl/) 1.25 or newer and double-click
-`source\bygg.bat`, or run this in the `source` folder:
+### Build it yourself, and check that the download is the same
+
+`YggdrasillZip.exe` can be rebuilt **bit for bit** from the source code. Install exactly
+[Go 1.27.4](https://go.dev/dl/) and double-click `source\bygg.bat`, or run this in the `source` folder:
 
 ```
 go test .
-go build -trimpath -ldflags "-H windowsgui -s -w" -o YggdrasillZip.exe .
+go build -trimpath -buildvcs=false -ldflags "-H windowsgui -s -w" -o YggdrasillZip.exe .
+certutil -hashfile YggdrasillZip.exe SHA256
 ```
+
+The SHA-256 is the same as the one in the release notes of that version. That way anyone can
+check that the program you download is exactly what the source code says. (A newer Go version
+also works, but gives a slightly different file.)
+
+The program texts are written in Norwegian and translated to English with help from AI.
+Corrections are welcome.
 
 Yggdrasill Zip is released under the [MIT License](LICENSE).
 

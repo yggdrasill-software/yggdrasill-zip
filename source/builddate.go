@@ -10,24 +10,11 @@ import (
 	"time"
 )
 
-var BuildDate = "2026-12-01"
+var BuildDate = "2026-12-02"
 
 var monthNames = map[string]string{
 	"en": "January February March April May June July August September October November December",
 	"nb": "januar februar mars april mai juni juli august september oktober november desember",
-	"da": "januar februar marts april maj juni juli august september oktober november december",
-	"sv": "januari februari mars april maj juni juli augusti september oktober november december",
-	"fi": "tammikuuta helmikuuta maaliskuuta huhtikuuta toukokuuta kesäkuuta heinäkuuta elokuuta syyskuuta lokakuuta marraskuuta joulukuuta",
-	"de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
-	"fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
-	"es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre",
-	"pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro",
-	"it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
-	"nl": "januari februari maart april mei juni juli augustus september oktober november december",
-	"pl": "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia",
-	"tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık",
-	"uk": "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня",
-	"ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря",
 }
 
 // FormatDate skriver datoen slik det er vanlig på språket, f.eks. «1. desember 2026».

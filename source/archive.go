@@ -597,6 +597,13 @@ func extractEntry(a Archive, e ArchiveEntry, target string, c *counter, x *extra
 	if errors.Is(err, ErrWrongPassword) {
 		return err
 	}
+	if errors.Is(err, zip.ErrAlgorithm) {
+		return lerr("errZipMethod", nil, e.Name) // Deflate64, BZip2, LZMA … (funn Z5)
+	}
+	var le *locErr
+	if errors.As(err, &le) {
+		return err
+	}
 	if err != nil {
 		return lerr("errRead", err, e.Name)
 	}
@@ -614,7 +621,6 @@ func extractEntry(a Archive, e ArchiveEntry, target string, c *counter, x *extra
 	}
 	if err != nil {
 		os.Remove(target)
-		var le *locErr
 		if errors.Is(err, ErrCanceled) || errors.As(err, &le) {
 			return err
 		}

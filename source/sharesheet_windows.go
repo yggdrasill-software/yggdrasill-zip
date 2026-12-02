@@ -10,6 +10,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"golang.org/x/sys/windows"
 	"sync/atomic"
 	"syscall"
 	"time"
@@ -17,8 +18,8 @@ import (
 )
 
 var (
-	shCombase       = syscall.NewLazyDLL("combase.dll")
-	shOle32         = syscall.NewLazyDLL("ole32.dll")
+	shCombase       = windows.NewLazySystemDLL("combase.dll")
+	shOle32         = windows.NewLazySystemDLL("ole32.dll")
 	shRoInit        = shCombase.NewProc("RoInitialize")
 	shRoGetFactory  = shCombase.NewProc("RoGetActivationFactory")
 	shCreateString  = shCombase.NewProc("WindowsCreateString")

@@ -64,7 +64,7 @@ func TestListReleasesRejectsForeignDownloads(t *testing.T) {
 }
 
 func TestRollbackTextsComplete(t *testing.T) {
-	if len(rollbackTexts) != 18 {
+	if len(rollbackTexts) != len(languages) {
 		t.Fatalf("%d språk", len(rollbackTexts))
 	}
 	for lang, v := range rollbackTexts {

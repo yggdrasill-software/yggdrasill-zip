@@ -2,7 +2,7 @@ package main
 
 // «Passord…»-knappen: legg til, bytt eller fjern passord på en zip- eller 7z-fil.
 // Zip lages på nytt fil for fil (ziplib.go). 7z kan ikke endres fil for fil,
-// så den pakkes ut til en midlertidig mappe ved siden av og pakkes inn igjen.
+// så den pakkes ut til en midlertidig mappe i %TEMP% og pakkes inn igjen.
 
 import (
 	"os"
@@ -34,10 +34,13 @@ func ChangeArchivePassword(p, oldPw, newPw string, progress ProgressFunc) error 
 
 func change7zPassword(p, oldPw, newPw string, progress ProgressFunc) (err error) {
 	defer recoverArchive(p, &err)
-	// Samme disk som arkivet, så det går raskt og ikke fyller opp C: unødig.
-	tmp, err := os.MkdirTemp(filepath.Dir(p), ".yggdrasill-pw-")
+	// Windows' egen midlertidige mappe (%TEMP%), aldri ved siden av arkivet:
+	// ligger arkivet i OneDrive, Dropbox o.l., kunne den ukrypterte kopien
+	// ellers bli synkronisert før den slettes (funn Z6, 2026-12-02).
+	// Prefikset «Yggdrasill-» gjør at cleanStaleTemp rydder rester ved neste start.
+	tmp, err := os.MkdirTemp("", "Yggdrasill-pw-")
 	if err != nil {
-		return lerr("errWrite", err, filepath.Dir(p))
+		return lerr("errWrite", err, os.TempDir())
 	}
 	defer os.RemoveAll(tmp)
 

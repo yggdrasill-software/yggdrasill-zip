@@ -6,6 +6,7 @@ package main
 // tilbakemeldingsvinduet åpnes, og sendes bare hvis brukeren huker av for det.
 
 import (
+	"golang.org/x/sys/windows"
 	"os"
 	"runtime"
 	"strings"
@@ -14,10 +15,10 @@ import (
 )
 
 var (
-	tiAdvapi = syscall.NewLazyDLL("advapi32.dll")
-	tiKernel = syscall.NewLazyDLL("kernel32.dll")
-	tiUser   = syscall.NewLazyDLL("user32.dll")
-	tiGdi    = syscall.NewLazyDLL("gdi32.dll")
+	tiAdvapi = windows.NewLazySystemDLL("advapi32.dll")
+	tiKernel = windows.NewLazySystemDLL("kernel32.dll")
+	tiUser   = windows.NewLazySystemDLL("user32.dll")
+	tiGdi    = windows.NewLazySystemDLL("gdi32.dll")
 
 	tiRegGetValue = tiAdvapi.NewProc("RegGetValueW")
 	tiMemStatus   = tiKernel.NewProc("GlobalMemoryStatusEx")

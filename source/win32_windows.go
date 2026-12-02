@@ -5,22 +5,23 @@ package main
 // Tynt lag over Windows-API-et: funksjoner, konstanter og strukturer.
 
 import (
+	"golang.org/x/sys/windows"
 	"syscall"
 	"unicode/utf16"
 	"unsafe"
 )
 
 var (
-	user32   = syscall.NewLazyDLL("user32.dll")
-	gdi32    = syscall.NewLazyDLL("gdi32.dll")
-	shell32  = syscall.NewLazyDLL("shell32.dll")
-	comdlg32 = syscall.NewLazyDLL("comdlg32.dll")
-	kernel32 = syscall.NewLazyDLL("kernel32.dll")
-	ole32    = syscall.NewLazyDLL("ole32.dll")
-	dwmapi   = syscall.NewLazyDLL("dwmapi.dll")
-	uxtheme  = syscall.NewLazyDLL("uxtheme.dll")
-	advapi32 = syscall.NewLazyDLL("advapi32.dll")
-	ntdll    = syscall.NewLazyDLL("ntdll.dll")
+	user32   = windows.NewLazySystemDLL("user32.dll")
+	gdi32    = windows.NewLazySystemDLL("gdi32.dll")
+	shell32  = windows.NewLazySystemDLL("shell32.dll")
+	comdlg32 = windows.NewLazySystemDLL("comdlg32.dll")
+	kernel32 = windows.NewLazySystemDLL("kernel32.dll")
+	ole32    = windows.NewLazySystemDLL("ole32.dll")
+	dwmapi   = windows.NewLazySystemDLL("dwmapi.dll")
+	uxtheme  = windows.NewLazySystemDLL("uxtheme.dll")
+	advapi32 = windows.NewLazySystemDLL("advapi32.dll")
+	ntdll    = windows.NewLazySystemDLL("ntdll.dll")
 
 	pRegisterClassExW   = user32.NewProc("RegisterClassExW")
 	pCreateWindowExW    = user32.NewProc("CreateWindowExW")

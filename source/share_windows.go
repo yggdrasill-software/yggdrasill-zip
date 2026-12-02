@@ -7,6 +7,7 @@ package main
 // Utforsker. Samme valg som i Yggdrasill PDF.
 
 import (
+	"golang.org/x/sys/windows"
 	"path/filepath"
 	"syscall"
 	"time"
@@ -25,7 +26,7 @@ var (
 	shareFiles []string // arkivet som sist ble laget (alle delene hvis det er delt opp)
 
 	pGlobalFree = kernel32.NewProc("GlobalFree")
-	mapi32      = syscall.NewLazyDLL("mapi32.dll")
+	mapi32      = windows.NewLazySystemDLL("mapi32.dll")
 	pMAPISend   = mapi32.NewProc("MAPISendMailW")
 )
 

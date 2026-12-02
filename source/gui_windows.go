@@ -8,6 +8,7 @@ package main
 
 import (
 	"fmt"
+	"golang.org/x/sys/windows"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -169,7 +170,7 @@ func ownerButton(parent uintptr, kind ctlKind, text string, x, y, w, h int32, id
 func main() {
 	pCoInitializeEx.Call(0, 0x2)              // STA, trengs av mappevelgeren
 	icc := struct{ size, icc uint32 }{8, 0x1} // ICC_LISTVIEW_CLASSES
-	syscall.NewLazyDLL("comctl32.dll").NewProc("InitCommonControlsEx").Call(uintptr(unsafe.Pointer(&icc)))
+	windows.NewLazySystemDLL("comctl32.dll").NewProc("InitCommonControlsEx").Call(uintptr(unsafe.Pointer(&icc)))
 
 	cfgPath = settingsPath()
 	// Fantes innstillingene fra før? Da er dette en oppdatering, ikke aller første start.
@@ -185,6 +186,11 @@ func main() {
 		saveCfg()
 	}
 	setLanguage(cfg.Language)
+	if cfg.Language != "" && cfg.Language != langCode() {
+		// Språket finnes ikke lenger (bare engelsk og norsk fra 1.8.1): bruk engelsk.
+		cfg.Language = langCode()
+		saveCfg()
+	}
 
 	// Startet fra høyreklikk-menyen? Da samles alle valgte filer først
 	// (Windows starter ett program per fil).
@@ -1450,17 +1456,18 @@ func startUnzipTo(zips []string, here bool) {
 	runJob(func() (string, error) {
 		var last string
 		for i, j := range jobs {
-			base, n, total := filepath.Base(j.zip), i+1, len(jobs)
+			// NB: «name», ikke «base»: base er målmappen fra innstillingene.
+			name, n, total := filepath.Base(j.zip), i+1, len(jobs)
 			if total > 1 {
-				setStatusAsync(func() string { return T("statusUnzippingN", base, n, total) })
+				setStatusAsync(func() string { return T("statusUnzippingN", name, n, total) })
 			} else {
-				setStatusAsync(func() string { return T("statusUnzipping", base) })
+				setStatusAsync(func() string { return T("statusUnzipping", name) })
 			}
 			out := UnzipDefaultDir(j.zip)
 			if base != "" {
 				out = UnzipDirIn(j.zip, extractBase(j.zip, base))
 			}
-			if err := Unzip(j.zip, out, j.pw, progressFn()); err != nil {
+			if err := ExtractToNew(j.zip, out, j.pw, progressFn()); err != nil {
 				return out, err
 			}
 			last = out

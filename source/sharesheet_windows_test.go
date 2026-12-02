@@ -3,6 +3,7 @@
 package main
 
 import (
+	"golang.org/x/sys/windows"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -29,7 +30,7 @@ func TestStorageItems(t *testing.T) {
 		t.Fatalf("get_Path 0x%08X", hr)
 	}
 	var n uint32
-	buf, _, _ := syscall.NewLazyDLL("combase.dll").NewProc("WindowsGetStringRawBuffer").Call(h, uintptr(unsafe.Pointer(&n)))
+	buf, _, _ := windows.NewLazySystemDLL("combase.dll").NewProc("WindowsGetStringRawBuffer").Call(h, uintptr(unsafe.Pointer(&n)))
 	got := syscall.UTF16ToString(unsafe.Slice((*uint16)(unsafe.Pointer(buf)), n))
 	shDeleteString.Call(h)
 	if got != p {

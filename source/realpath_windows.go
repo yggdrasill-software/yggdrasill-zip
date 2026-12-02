@@ -4,12 +4,13 @@ package main
 
 import (
 	"errors"
+	"golang.org/x/sys/windows"
 	"strings"
 	"syscall"
 	"unsafe"
 )
 
-var pGetFinalPathNameByHandleW = syscall.NewLazyDLL("kernel32.dll").NewProc("GetFinalPathNameByHandleW")
+var pGetFinalPathNameByHandleW = windows.NewLazySystemDLL("kernel32.dll").NewProc("GetFinalPathNameByHandleW")
 
 // realPath gir stien der mappen eller fila egentlig ligger, etter at Windows
 // har fulgt alle snarveier og koblingspunkter (junctions) på veien.

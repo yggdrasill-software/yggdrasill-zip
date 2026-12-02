@@ -16,6 +16,37 @@ import (
 func init() {
 	acp, _, _ := kernel32.NewProc("GetACP").Call()
 	ansiEncoding = codePageEncoding(int(acp))
+	oem, _, _ := kernel32.NewProc("GetOEMCP").Call()
+	oemEncoding = oemCodePageEncoding(int(oem))
+}
+
+// oemCodePageEncoding: tegnsettet for gamle zip-filnavn. nil = bruk CP865-reserven.
+func oemCodePageEncoding(cp int) encoding.Encoding {
+	switch cp {
+	case 437:
+		return charmap.CodePage437
+	case 850:
+		return charmap.CodePage850
+	case 852:
+		return charmap.CodePage852
+	case 855:
+		return charmap.CodePage855
+	case 858:
+		return charmap.CodePage858
+	case 860:
+		return charmap.CodePage860
+	case 862:
+		return charmap.CodePage862
+	case 863:
+		return charmap.CodePage863
+	case 865:
+		return charmap.CodePage865
+	case 866:
+		return charmap.CodePage866
+	case 932, 936, 949, 950, 874, 1258:
+		return codePageEncoding(cp)
+	}
+	return nil
 }
 
 func codePageEncoding(cp int) encoding.Encoding {

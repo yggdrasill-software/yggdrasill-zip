@@ -13,6 +13,8 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode/utf8"
+
+	"golang.org/x/text/encoding"
 )
 
 // ProgressFunc får vite hvor mange byte som er ferdige av totalen.
@@ -249,11 +251,21 @@ func ZipItems(items []string, dest string, password string, progress ProgressFun
 	return nil
 }
 
-// decodeName gjør om gamle zip-navn (lagd uten UTF-8, typisk av eldre Windows
-// med norsk tegnsett CP865) til vanlig tekst, slik at æ, ø og å blir riktige.
+// oemEncoding er Windows' «OEM»-tegnsett (GetOEMCP), som Windows' egen zip-funksjon
+// og eldre zip-programmer brukte for filnavn. Settes i codepage_windows.go; nil = CP865.
+var oemEncoding encoding.Encoding
+
+// decodeName gjør om gamle zip-navn (lagd uten UTF-8-merke) til vanlig tekst.
+// Vi bruker PC-ens eget OEM-tegnsett, slik at også kinesiske, japanske, koreanske,
+// russiske og polske navn blir riktige (funn Z4). Nordisk CP865 er reserve.
 func decodeName(f *zip.File) string {
 	if f.Flags&0x800 != 0 || utf8.ValidString(f.Name) {
 		return f.Name
+	}
+	if oemEncoding != nil {
+		if s, err := oemEncoding.NewDecoder().String(f.Name); err == nil && utf8.ValidString(s) && !strings.ContainsRune(s, utf8.RuneError) {
+			return s
+		}
 	}
 	var sb strings.Builder
 	for i := 0; i < len(f.Name); i++ {

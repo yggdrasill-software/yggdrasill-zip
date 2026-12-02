@@ -160,6 +160,17 @@ func UnzipDirIn(p, base string) string {
 	return UniquePath(filepath.Join(base, ArchiveBaseName(p)), true)
 }
 
+// ExtractToNew pakker ut hele arkivet til out, en ny mappe (eller fil) fra
+// UnzipDirIn som ikke fantes fra før. Feiler eller avbrytes utpakkingen, fjernes
+// det som ble laget, så ingen halvferdig mappe blir liggende (funn Z7).
+func ExtractToNew(p, out, password string, progress ProgressFunc) error {
+	err := Unzip(p, out, password, progress)
+	if err != nil {
+		os.RemoveAll(out)
+	}
+	return err
+}
+
 // extractBase er mappen det pakkes ut i etter innstillingene: valgt mappe hvis
 // den finnes (eller kan lages), ellers ved siden av arkivet.
 func extractBase(p, chosen string) string {

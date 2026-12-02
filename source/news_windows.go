@@ -16,9 +16,10 @@ import (
 const idNewsClose = idCancel // Esc lukker
 
 // newsLog er alle publiserte versjoner, nyeste først. Ny versjon: legg den øverst
-// (med tekst på alle 18 språk) og flytt den forrige ned med fast versjon og dato.
+// (med tekst på norsk og engelsk) og flytt den forrige ned med fast versjon og dato.
 var newsLog = []struct{ Version, Date, Key string }{
-	{AppVersion, BuildDate, "news.more18+news.patch1"},
+	{AppVersion, BuildDate, "news.v181"},
+	{"1.8", "2026-12-01", "news.more18+news.patch1"},
 	{"1.7", "2026-12-01", "news.body"},
 	{"1.6", "2026-12-01", "news.v16"},
 	{"1.5", "2026-12-01", "news.v15"},

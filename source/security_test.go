@@ -410,3 +410,20 @@ func TestRedirectsOnlyToGitHub(t *testing.T) {
 		t.Error("SafePage slipper gjennom feil adresse")
 	}
 }
+
+// Z1: en 7z-fil på 41 byte som påstår at den har fire milliarder filer, stoppet
+// tidligere hele programmet med «out of memory». Nå skal den gi en vanlig feil.
+func Test7zHugeFileCountIsRejected(t *testing.T) {
+	data := []byte{0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c, 0x00, 0x04, 0xf2, 0x66, 0xcf, 0x6c, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0c, 0x6a,
+		0xd1, 0x93, 0x01, 0x05, 0xf0, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00}
+	p := filepath.Join(t.TempDir(), "krasj.7z")
+	if err := os.WriteFile(p, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	a, err := OpenArchive(p, "")
+	if err == nil {
+		a.Close()
+		t.Fatal("den skadede 7z-fila ble godtatt")
+	}
+}

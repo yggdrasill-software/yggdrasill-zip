@@ -17,7 +17,6 @@ import (
 	"crypto/sha1"
 	"crypto/subtle"
 	"encoding/binary"
-	"fmt"
 	"hash"
 	"hash/crc32"
 	"io"
@@ -321,7 +320,7 @@ func openEncrypted(f *zip.File, pw string) (*decryptedFile, error) {
 	case zip.Deflate:
 		r = flate.NewReader(r)
 	default:
-		return nil, lerr("errUnsupported", fmt.Errorf("method %d", method), f.Name)
+		return nil, lerr("errZipMethod", nil, f.Name)
 	}
 	crc := crc32.NewIEEE()
 	out := &decryptedFile{Reader: io.TeeReader(r, crc)}

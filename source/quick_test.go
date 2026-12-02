@@ -1,10 +1,13 @@
 package main
 
 import (
+	"archive/zip"
+	"bytes"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -208,12 +211,16 @@ func Test7zChangePassword(t *testing.T) {
 		}
 		check7zOut(t, out, rnd)
 	}
-	// Ingen rester av midlertidige mapper ved siden av arkivet.
+	// Den ukrypterte kopien skal aldri lages ved siden av arkivet (Z6), og
+	// ingen midlertidige mapper skal ligge igjen.
 	ents, _ := os.ReadDir(d)
 	for _, e := range ents {
-		if len(e.Name()) > 15 && e.Name()[:15] == ".yggdrasill-pw-" {
-			t.Fatal("midlertidig mappe ligger igjen:", e.Name())
+		if strings.Contains(strings.ToLower(e.Name()), "yggdrasill-pw-") {
+			t.Fatal("midlertidig mappe ved siden av arkivet:", e.Name())
 		}
+	}
+	if left, _ := filepath.Glob(filepath.Join(os.TempDir(), "Yggdrasill-pw-*")); len(left) > 0 {
+		t.Fatal("midlertidig mappe ligger igjen i TEMP:", left)
 	}
 	// Feil gammelt passord: arkivet er uendret.
 	ChangeArchivePassword(z, "", "nytt", nil)
@@ -234,5 +241,44 @@ func TestCanChangePassword(t *testing.T) {
 	}
 	if err := ChangeArchivePassword("a.rar", "", "x", nil); err == nil {
 		t.Fatal("rar skal gi feil")
+	}
+}
+
+// Z7: avbrutt utpakking skal ikke etterlate en halvferdig mappe.
+func TestExtractToNewCleansUpOnCancel(t *testing.T) {
+	d := t.TempDir()
+	z := filepath.Join(d, "arkiv.zip")
+	f, err := os.Create(z)
+	if err != nil {
+		t.Fatal(err)
+	}
+	zw := zip.NewWriter(f)
+	for i := 0; i < 3; i++ {
+		w, _ := zw.Create(fmt.Sprintf("mappe/fil%d.txt", i))
+		w.Write(bytes.Repeat([]byte("x"), 200_000))
+	}
+	zw.Close()
+	f.Close()
+
+	out := UnzipDirIn(z, d)
+	calls := 0
+	err = ExtractToNew(z, out, "", func(done, total int64) bool {
+		calls++
+		return calls < 2 // avbryt underveis
+	})
+	if err == nil {
+		t.Fatal("utpakkingen ble ikke avbrutt")
+	}
+	if _, serr := os.Stat(out); !os.IsNotExist(serr) {
+		t.Fatal("halvferdig mappe ble liggende:", out)
+	}
+	// Vellykket utpakking beholdes.
+	if err := ExtractToNew(z, out, "", nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(out, "fil2.txt")); err != nil {
+		if _, err2 := os.Stat(filepath.Join(out, "mappe", "fil2.txt")); err2 != nil {
+			t.Fatal("utpakket fil mangler:", err)
+		}
 	}
 }

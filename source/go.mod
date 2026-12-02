@@ -1,13 +1,14 @@
 module yggdrasillzip
 
-go 1.25.0
+go 1.27.4
 
 require (
 	github.com/bodgit/sevenzip v1.6.5
-	github.com/klauspost/compress v1.19.0
+	github.com/klauspost/compress v1.20.5
 	github.com/nwaples/rardecode/v2 v2.4.6
-	github.com/ulikunitz/xz v0.5.15
-	golang.org/x/text v0.40.0
+	github.com/ulikunitz/xz v0.5.18
+	golang.org/x/sys v0.50.0
+	golang.org/x/text v0.44.0
 )
 
 require (
@@ -20,3 +21,5 @@ require (
 	github.com/stangelandcl/ppmd v0.1.1 // indirect
 	go4.org v0.0.0-20260112195520-a5071408f32f // indirect
 )
+
+replace github.com/bodgit/sevenzip => ./third_party/sevenzip

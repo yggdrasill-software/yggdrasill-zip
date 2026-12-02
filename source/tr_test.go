@@ -57,13 +57,13 @@ func TestLocalizedErrors(t *testing.T) {
 	if ErrWrongPassword.Error() != "Feil passord." {
 		t.Fatal(ErrWrongPassword.Error())
 	}
-	setLanguage("de")
+	setLanguage("en")
 	e := lerr("errRead", errors.New("x"), "a.txt")
-	if !strings.HasPrefix(e.Error(), "a.txt kann nicht gelesen werden") {
+	if !strings.HasPrefix(e.Error(), "Cannot read a.txt") {
 		t.Fatal(e.Error())
 	}
-	setLanguage("xx") // ukjent: beholder forrige
-	if langCode() != "de" {
+	setLanguage("de") // finnes ikke lenger: beholder forrige
+	if langCode() != "en" {
 		t.Fatal(langCode())
 	}
 }

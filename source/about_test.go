@@ -45,9 +45,7 @@ func TestAboutText(t *testing.T) {
 func TestFormatDate(t *testing.T) {
 	d := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
 	for lang, want := range map[string]string{
-		"en": "December 1, 2026", "nb": "1. desember 2026", "sv": "1 december 2026",
-		"fr": "1er décembre 2026", "es": "1 de diciembre de 2026", "pl": "1 grudnia 2026",
-		"ja": "2026年12月1日", "ko": "2026년 12월 1일", "xx": "December 1, 2026",
+		"en": "December 1, 2026", "nb": "1. desember 2026", "xx": "December 1, 2026",
 	} {
 		if got := FormatDate(lang, d); got != want {
 			t.Errorf("%s: %q, ville ha %q", lang, got, want)

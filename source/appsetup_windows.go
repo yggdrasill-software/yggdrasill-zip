@@ -17,6 +17,7 @@ package main
 // aldri tar over).
 
 import (
+	"golang.org/x/sys/windows"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -26,9 +27,9 @@ import (
 )
 
 var (
-	asAdvapi       = syscall.NewLazyDLL("advapi32.dll")
-	asShell        = syscall.NewLazyDLL("shell32.dll")
-	asOle          = syscall.NewLazyDLL("ole32.dll")
+	asAdvapi       = windows.NewLazySystemDLL("advapi32.dll")
+	asShell        = windows.NewLazySystemDLL("shell32.dll")
+	asOle          = windows.NewLazySystemDLL("ole32.dll")
 	asRegCreate    = asAdvapi.NewProc("RegCreateKeyExW")
 	asRegSet       = asAdvapi.NewProc("RegSetValueExW")
 	asRegClose     = asAdvapi.NewProc("RegCloseKey")

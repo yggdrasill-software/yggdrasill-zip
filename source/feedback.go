@@ -17,7 +17,7 @@ import (
 )
 
 // AppVersion er versjonen som sendes med (og står i winres/winres.json).
-const AppVersion = "1.8"
+const AppVersion = "1.8.1"
 
 // FeedbackAddress er e-postadressen til Yggdrasill Software (reserve hvis sending feiler).
 const FeedbackAddress = "yggdrasillsoftware@gmail.com"

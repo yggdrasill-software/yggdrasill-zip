@@ -83,7 +83,7 @@ func TestFeedbackFormURL(t *testing.T) {
 
 func TestProgramInfo(t *testing.T) {
 	defer setLanguage("en")
-	for code, name := range map[string]string{"de": "Deutsch", "nb": "Norsk", "en": "English"} {
+	for code, name := range map[string]string{"nb": "Norsk", "en": "English"} {
 		setLanguage(code)
 		want := "Yggdrasill Zip " + AppVersion + " · Windows 10.0.26100 · " + name + " (" + code + ")"
 		if got := ProgramInfo("10.0.26100"); got != want {
